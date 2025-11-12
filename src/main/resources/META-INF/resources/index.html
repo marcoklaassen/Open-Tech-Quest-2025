@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Tech Quest - Access Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <img src="banner.png" alt="Open Tech Quest Banner">
+    </header>
+
+    <main class="container">
+
+        <div id="input-section" class="data-card">
+            <h2>Team Number Input</h2>
+            <p class="description">Please enter your **Team Number** (a number between **1 and 40**) to retrieve the access details.</p>
+            
+            <div class="input-group">
+                <input type="number" id="teamIdInput" placeholder="Enter your Team Number (e.g., 23)" min="1" max="50" required>
+                <button onclick="displayTeamData()">Show Details</button>
+            </div>
+            <p id="error-message" class="error-text"></p>
+        </div>
+
+        <div id="data-display-section" class="data-card hidden">
+            <h2 id="data-title">Access Details for Team [ID] 🔑</h2>
+            <p class="description">Your specific login credentials for the technical challenge:</p>
+            
+            <div class="data-item">
+                <span class="label">🌐 URL:</span>
+                <span class="value url" id="display-url"></span>
+            </div>
+            
+            <div class="data-item">
+                <span class="label">👤 Username:</span>
+                <span class="value username" id="display-username"></span>
+            </div>
+            
+            <div class="data-item">
+                <span class="label">🔒 Password:</span>
+                <span class="value password" id="display-password"></span>
+                <button onclick="copyPassword()">Copy</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: team-credentials-config
+  namespace: default
+data:
+  # Team 1 credentials
+  team.credentials.team01.url: "https://challenge-01.opentechquest.lan"
+  team.credentials.team01.username: "user_team01"
+  team.credentials.team01.password: "P@ssw0rd_01!"
+  
+  # Team 2 credentials
+  team.credentials.team02.url: "https://challenge-02.opentechquest.lan"
+  team.credentials.team02.username: "user_team02"
+  team.credentials.team02.password: "P@ssw0rd_02!"
+  
+  # Team 3 credentials
+  team.credentials.team03.url: "https://challenge-03.opentechquest.lan"
+  team.credentials.team03.username: "user_team03"
+  team.credentials.team03.password: "P@ssw0rd_03!"
+  
+  # Team 4 credentials
+  team.credentials.team04.url: "https://challenge-04.opentechquest.lan"
+  team.credentials.team04.username: "user_team04"
+  team.credentials.team04.password: "P@ssw0rd_04!"
+  
+  # Team 5 credentials
+  team.credentials.team05.url: "https://challenge-05.opentechquest.lan"
+  team.credentials.team05.username: "user_team05"
+  team.credentials.team05.password: "P@ssw0rd_05!"
+  
+  # Team 6 credentials
+  team.credentials.team06.url: "https://challenge-06.opentechquest.lan"
+  team.credentials.team06.username: "user_team06"
+  team.credentials.team06.password: "P@ssw0rd_06!"
+  
+  # Team 7 credentials
+  team.credentials.team07.url: "https://challenge-07.opentechquest.lan"
+  team.credentials.team07.username: "user_team07"
+  team.credentials.team07.password: "P@ssw0rd_07!"
+  
+  # Team 8 credentials
+  team.credentials.team08.url: "https://challenge-08.opentechquest.lan"
+  team.credentials.team08.username: "user_team08"
+  team.credentials.team08.password: "P@ssw0rd_08!"
+  
+  # Team 9 credentials
+  team.credentials.team09.url: "https://challenge-09.opentechquest.lan"
+  team.credentials.team09.username: "user_team09"
+  team.credentials.team09.password: "P@ssw0rd_09!"
+  
+  # Team 10 credentials
+  team.credentials.team10.url: "https://challenge-10.opentechquest.lan"
+  team.credentials.team10.username: "user_team10"
+  team.credentials.team10.password: "P@ssw0rd_10!"
+  
+  # Add more teams as needed (team11 through team50)
+  # Format: team.credentials.teamXX.url, team.credentials.teamXX.username, team.credentials.teamXX.password
+

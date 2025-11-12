@@ -1,0 +1,216 @@
+/* Globale Stile und dunkles Theme */
+:root {
+    --color-dark: #121212; /* Sehr dunkler Hintergrund, wie im Banner */
+    --color-text: #E0E0E0; /* Helle, gut lesbare Schrift */
+    --color-highlight-blue: #4A90E2; /* Das Blau aus dem Banner */
+    --color-highlight-red: #D0021B; /* Das Rot aus dem Banner */
+    --color-card-bg: #1e1e1e; /* Hintergrund für die Datenbox */
+    --color-border: #333;
+    --font-mono: 'Roboto Mono', monospace; /* Technische Schriftart */
+    --font-sans: Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header / Banner-Bereich: Zentriert und verkleinert --- */
+header {
+    width: 100%;
+    background-color: var(--color-dark); 
+    padding: 20px 0; 
+    display: flex;
+    justify-content: center;
+}
+
+header img {
+    width: 70%; /* Banner auf 70% der Breite verkleinern */
+    max-width: 900px; 
+    height: auto; 
+    display: block;
+}
+
+/* --- Hauptinhalt / Datenkarte: Breiter gemacht (max-width: 700px) --- */
+.container {
+    flex-grow: 1; 
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.data-card {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 30px;
+    width: 100%;
+    max-width: 700px; /* Breite der Karte erhöht */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); 
+}
+
+.data-card h2 {
+    color: var(--color-highlight-blue);
+    font-family: var(--font-mono);
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.description {
+    color: #999;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-text);
+    text-transform: uppercase;
+    font-size: 0.9em;
+    min-width: 120px; 
+    flex-shrink: 0; 
+}
+
+.value {
+    font-family: var(--font-mono);
+    font-size: 1em;
+    flex-grow: 1;
+    text-align: right;
+    padding-left: 10px; 
+    
+    /* ANPASSUNG FÜR AUTOMATISCHEN ZEILENUMBRUCH */
+    white-space: normal; /* Erlaubt Zeilenumbruch */
+    word-break: break-all; /* Erzwingt den Zeilenumbruch bei langen Wörtern/URLs */
+    overflow-x: hidden; /* Entfernt das horizontale Scrollen */
+}
+
+.value.url {
+    color: var(--color-highlight-blue); 
+}
+
+.value.password {
+    color: var(--color-highlight-red); 
+    font-weight: 700; 
+}
+
+/* --- Schaltflächen-Stile (Kopieren) --- */
+button {
+    background-color: var(--color-highlight-blue);
+    color: var(--color-dark);
+    border: none;
+    padding: 5px 10px;
+    margin-left: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    transition: background-color 0.2s;
+    flex-shrink: 0; 
+}
+
+button:hover {
+    background-color: #6aabff; 
+}
+
+/* Zusätzliche Stile für die neue Funktionalität */
+.hidden {
+    display: none !important;
+}
+
+.error-text {
+    color: var(--color-highlight-red);
+    margin-top: 15px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    min-height: 1.2em; 
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#teamIdInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-dark);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 1em;
+}
+
+#teamIdInput::placeholder {
+    color: #777;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 750px) {
+    .data-card {
+        max-width: 100%;
+    }
+    
+    header img {
+        width: 90%;
+    }
+
+    /* Bei kleineren Bildschirmen Stacken von Label und Wert */
+    .data-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+    }
+
+    .label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .value {
+        width: 100%;
+        text-align: left;
+        padding-left: 0;
+        overflow-x: hidden; 
+    }
+    
+    /* Kopier-Button neben dem Passwort */
+    #data-display-section .data-item:nth-child(4) { 
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    button {
+        margin-top: 0;
+        margin-left: 10px;
+    }
+}
