@@ -28,6 +28,8 @@ A Quarkus-based backend application that serves team credentials from a Kubernet
 - **Frontend**: Serves a web interface for retrieving team credentials
 - **ConfigMap Integration**: Reads team credentials from Kubernetes ConfigMap
 - **Static Resources**: Serves HTML, CSS, and JavaScript files
+- **OpenShift Integration**: Automatic container image building and deployment to OpenShift
+- **Health Checks**: Built-in readiness and liveness probes
 
 ## Building and Running
 
@@ -63,7 +65,121 @@ team.credentials.team01.username=user_team01
 team.credentials.team01.password=P@ssw0rd_01!
 ```
 
-## Kubernetes Deployment
+## OpenShift Deployment (Automatic)
+
+The Quarkus OpenShift extension can automatically build container images and deploy to OpenShift without manually creating Kubernetes manifests.
+
+### Prerequisites
+
+1. **Login to OpenShift:**
+   ```bash
+   oc login <your-openshift-cluster-url>
+   ```
+
+2. **Create/Select a namespace:**
+   ```bash
+   oc new-project credentials-service
+   # or use existing namespace
+   oc project <your-namespace>
+   ```
+
+3. **Create the ConfigMap:**
+   ```bash
+   # Use the full ConfigMap with all 50 teams
+   oc apply -f configmap-full.yaml
+   
+   # Or use the example ConfigMap (only teams 1-10)
+   oc apply -f configmap-example.yaml
+   ```
+
+### Deploy to OpenShift
+
+1. **Set the namespace (optional, defaults to 'default'):**
+   ```bash
+   export OPENSHIFT_NAMESPACE=credentials-service
+   ```
+
+2. **Build and deploy in one command:**
+   ```bash
+   mvn clean package -Dquarkus.kubernetes.deploy=true
+   ```
+
+   This command will:
+   - Build the Quarkus application
+   - Build a container image using Jib (no Docker daemon needed)
+   - Push the image to OpenShift's internal registry
+   - Generate OpenShift manifests (Deployment, Service, Route)
+   - Deploy everything to your OpenShift namespace
+
+3. **Alternative: Build image and deploy separately:**
+   ```bash
+   # Build and push image only
+   mvn clean package -Dquarkus.container-image.push=true
+   
+   # Deploy manifests only (after image is built)
+   mvn clean package -Dquarkus.kubernetes.deploy=true -Dquarkus.container-image.build=false
+   ```
+
+4. **View the deployment:**
+   ```bash
+   # Get the route URL
+   oc get route credentials-service
+   
+   # View pods
+   oc get pods
+   
+   # View logs
+   oc logs -f deployment/credentials-service
+   ```
+
+### Configuration
+
+The OpenShift configuration is in `src/main/resources/application.properties`. Key settings:
+
+- **Container Image**: Built using OpenShift S2I (Source-to-Image)
+- **Registry**: Uses OpenShift's internal image registry
+- **Route**: Automatically exposed with a public URL
+- **TLS**: Route configured with edge termination (TLS terminated at router)
+- **ConfigMap**: Automatically references `team-credentials-config`
+- **Health Checks**: Readiness and liveness probes configured
+- **Resources**: CPU and memory limits/requests set
+
+### Generate Manifests Without Deploying
+
+If you want to review or customize the generated manifests before deploying:
+
+```bash
+# Generate manifests only (no build, no deploy)
+mvn clean package -Dquarkus.kubernetes.deploy=false
+
+# Manifests will be in target/kubernetes/openshift.yml
+# Review and apply manually if needed
+oc apply -f target/kubernetes/openshift.yml
+```
+
+### Customizing Deployment
+
+You can override settings via Maven properties:
+
+```bash
+# Deploy to specific namespace
+mvn clean package -Dquarkus.kubernetes.deploy=true \
+  -Dquarkus.openshift.namespace=my-namespace
+
+# Use Docker instead of Jib
+mvn clean package -Dquarkus.kubernetes.deploy=true \
+  -Dquarkus.container-image.builder=docker
+
+# Deploy without exposing route
+mvn clean package -Dquarkus.kubernetes.deploy=true \
+  -Dquarkus.openshift.route.expose=false
+
+# Change TLS termination type
+mvn clean package -Dquarkus.kubernetes.deploy=true \
+  -Dquarkus.openshift.route.tls.termination=passthrough
+```
+
+## Kubernetes Deployment (Manual)
 
 ### 1. Create the ConfigMap
 
