@@ -5,20 +5,20 @@
 team:
   credentials:
     team01:
-      url: "https://challenge-01.opentechquest.lan"
-      username: "user_team01"
+      cid: "78fd"
+      uid: "user01"
       password: "P@ssw0rd_01!"
     team02:
-      url: "https://challenge-02.opentechquest.lan"
-      username: "user_team02"
+      cid: "78fd"
+      uid: "user02"
       password: "P@ssw0rd_02!"
     team03:
-      url: "https://challenge-03.opentechquest.lan"
-      username: "user_team03"
+      cid: "78fd"
+      uid: "user03"
       password: "P@ssw0rd_03!"
     # Add more teams as needed...
     # Note: In Kubernetes, use flat keys like:
-    # team.credentials.team01.url
-    # team.credentials.team01.username
+    # team.credentials.team01.cid
+    # team.credentials.team01.uid
     # team.credentials.team01.password
 

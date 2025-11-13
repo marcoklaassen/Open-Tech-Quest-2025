@@ -32,19 +32,19 @@ public class CredentialsResource {
         }
         
         // Try to get credentials from ConfigMap properties
-        String url = getConfigProperty("team.credentials." + normalizedTeamId + ".url");
-        String username = getConfigProperty("team.credentials." + normalizedTeamId + ".username");
+        String cid = getConfigProperty("team.credentials." + normalizedTeamId + ".cid");
+        String uid = getConfigProperty("team.credentials." + normalizedTeamId + ".uid");
         String password = getConfigProperty("team.credentials." + normalizedTeamId + ".password");
 
-        if (url == null || username == null || password == null) {
+        if (cid == null || uid == null || password == null) {
             return Response.status(Response.Status.NOT_FOUND)
                     .entity(Map.of("error", "Team credentials not found for team: " + teamId))
                     .build();
         }
 
         Map<String, String> credentials = new HashMap<>();
-        credentials.put("url", url);
-        credentials.put("username", username);
+        credentials.put("cid", cid);
+        credentials.put("uid", uid);
         credentials.put("password", password);
 
         return Response.ok(credentials).build();

@@ -60,8 +60,8 @@ For local development, you can configure team credentials in `src/main/resources
 
 The configuration format uses flat keys:
 ```
-team.credentials.team01.url=https://challenge-01.opentechquest.lan
-team.credentials.team01.username=user_team01
+team.credentials.team01.cid=https://challenge-01.opentechquest.lan
+team.credentials.team01.uid=user_team01
 team.credentials.team01.password=P@ssw0rd_01!
 ```
 
@@ -196,8 +196,8 @@ kubectl apply -f configmap-example.yaml
 Or create it manually:
 ```bash
 kubectl create configmap team-credentials-config \
-  --from-literal=team.credentials.team01.url=https://challenge-01.opentechquest.lan \
-  --from-literal=team.credentials.team01.username=user_team01 \
+  --from-literal=team.credentials.team01.cid=https://challenge-01.opentechquest.lan \
+  --from-literal=team.credentials.team01.uid=user_team01 \
   --from-literal=team.credentials.team01.password=P@ssw0rd_01!
 ```
 
@@ -230,7 +230,7 @@ spec:
             name: team-credentials-config
 ```
 
-**Note:** When using `envFrom` with a ConfigMap, Kubernetes converts keys with dots to environment variables with underscores (e.g., `team.credentials.team01.url` becomes `TEAM_CREDENTIALS_TEAM01_URL`). Quarkus MicroProfile Config automatically maps these back to property names with dots, so the application will correctly read `team.credentials.team01.url` from the environment variable `TEAM_CREDENTIALS_TEAM01_URL`.
+**Note:** When using `envFrom` with a ConfigMap, Kubernetes converts keys with dots to environment variables with underscores (e.g., `team.credentials.team01.cid` becomes `TEAM_CREDENTIALS_TEAM01_CID`). Quarkus MicroProfile Config automatically maps these back to property names with dots, so the application will correctly read `team.credentials.team01.cid` from the environment variable `TEAM_CREDENTIALS_TEAM01_CID`.
 
 ### 3. Expose the Service
 
@@ -260,8 +260,8 @@ Retrieves credentials for a specific team.
 **Response:**
 ```json
 {
-  "url": "https://challenge-01.opentechquest.lan",
-  "username": "user_team01",
+  "cid": "https://challenge-01.opentechquest.lan",
+  "uid": "user_team01",
   "password": "P@ssw0rd_01!"
 }
 ```

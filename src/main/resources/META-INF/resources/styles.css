@@ -109,7 +109,7 @@ header img {
     overflow-x: hidden; /* Entfernt das horizontale Scrollen */
 }
 
-.value.url {
+.value.cid {
     color: var(--color-highlight-blue); 
 }
 

@@ -38,8 +38,8 @@ async function displayTeamData() {
         
         // 3. Display data and switch view
         document.getElementById('data-title').textContent = `Access Details for Team ${teamNumber} 🔑`;
-        document.getElementById('display-url').textContent = data.url;
-        document.getElementById('display-username').textContent = data.username;
+        document.getElementById('display-cid').textContent = data.cid;
+        document.getElementById('display-uid').textContent = data.uid;
         document.getElementById('display-password').textContent = data.password;
         
         // Switch views
